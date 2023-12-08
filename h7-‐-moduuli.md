@@ -1,0 +1,44 @@
+# Moduulin toteutus
+
+Halusin luoda moduulin, joka tekisi automaattisesti perusasetukset kuntoon koneelle sekä asentaisi oleellisimmat toiminnot eli Apachen ja Pythonin käyttöön. Moduuli toimii herra-orja-arkkitehtuurilla Vagrantilla. Tutustuin useisiin erilaisiin moduuleihin, ja omaa käyttöäni ajatellen tällainen ”perusmoduuli” tuntui sopivalta omiin käyttötarkoituksiin jatkossa. Tässä moduulissa käytössäni on 3 Linuxin debian-konetta, yksi näistä herra ja kaksi herralle alisteista orjaa.
+
+# Moduulin ajo eli pikaohjeet
+
+* Halutulla orja-koneella ajetaan ensin: `bash aloitus.sh`, joka asentaa orjakoneen käyttöön tulimuurin, curlin ja micron sekä tietysti oleellisimmat päivitykset.
+* Seuraavaksi ajetaan apache ja python käyttöön herrakoneelta orjakoneelle; `sudo salt ’*’ state.apply apache` & `sudo salt ’*’ state.apply python`
+* Toimiiko? Ajetaan `bash testaus.sh` orjakoneella, joka testaa Apachen toiminnan, kotisivut, tulimuurin tilanteen sekä kertoo käyttäjälle, että Pythonia voi testata komennolla ”python3” (tälle en valitettavasti keksinyt tapaa, millä voisin testata suoraan toimintakykyä).
+
+***
+
+# Ensin käsin, sitten automatisoiden
+
+Testasin ensin Apachen, micron, curlin ja tulimuurien asennusta käsin. Näiden kanssa on kurssin aikana tehty jo ennenkin töitä, joten komentojen ajaminen oli tuttua. Tässä vielä malliksi;
+
+* sudo apt-get update
+* sudo salt '*' state.single pkg.installed apache2
+* sudo salt '*' state.single pkg.installed python3
+* sudo apt-get install tree (tätä en lopulta laittanut mukaan lopulliseen moduuliin orjien käyttöön, mutta halusin herra-koneella nähdä mitä oli minkä alla)
+* sudo apt-get install micro
+* sudo apt-get install curl
+
+Tree-komennon näkymä lopullisessa vaiheessa. Näistä moduuli-kansio oli alkukokeilujani, joita en tähän lopulliseen moduuliin tuonut mukaan. 
+
+![kuva5](https://github.com/saulifay/palvelintenhallinta/assets/142906219/dbc3052b-5bef-4950-a5bf-826361e002d2)
+
+
+
+![kuva4](https://github.com/saulifay/palvelintenhallinta/assets/142906219/630399c3-6d13-4edd-9bf3-15ca5cd535d6)
+
+Valmiit kansiot /srv/salt/.
+
+![kuva3](https://github.com/saulifay/palvelintenhallinta/assets/142906219/b536f564-4a74-4204-ac1f-f2c1c9fcb166)
+
+Pythonin asennus orjille.
+
+![kuva2](https://github.com/saulifay/palvelintenhallinta/assets/142906219/4fcd4fe8-458f-43e1-bd12-fb329fe8bfa5)
+
+Aloitus-kansion ajaminen.
+
+![kuva1](https://github.com/saulifay/palvelintenhallinta/assets/142906219/391a0478-1d3b-496a-966e-f618b9d66d62)
+
+Aloitus.sh -skriptin sisältö. Echolla ohjeet käyttäjälle, eli "missä mennään".
