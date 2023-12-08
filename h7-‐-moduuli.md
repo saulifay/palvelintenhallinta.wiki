@@ -54,3 +54,14 @@ Aloitus-kansion ajaminen.
 ![kuva1](https://github.com/saulifay/palvelintenhallinta/assets/142906219/391a0478-1d3b-496a-966e-f618b9d66d62)
 
 Aloitus.sh -skriptin sisältö. Echolla ohjeet käyttäjälle, eli "missä mennään".
+
+***
+
+# Moduuli Githubiin
+
+Latasin ensin gitin komennolla `sudo apt-get install git` & `sudo apt-get install openssh-server`. Aiempia tehtäviä hyödyntäen loin uuden SSH-avaimen ja tein uuden repositoryn Githubiin nimellä moduuli. Kloonasin komennolla `git clone git@github.com:saulifay/moduuli.git` repositoryn koneelleni ja tätä kautta sitten /srv/salt-kansion sisällön talteen Githubiin komennolla `cp -r /srv/salt /home/vagrant/moduuli`. Kuvista poiketen poistin vielä turhan moduuli-kansion, sitä kun ei tässä tarvita :D 
+
+![kuva6](https://github.com/saulifay/palvelintenhallinta/assets/142906219/391acd68-391a-4727-ae35-4a2be5283f09)
+
+
+
