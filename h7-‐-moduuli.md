@@ -12,7 +12,7 @@ Halusin luoda moduulin, joka tekisi automaattisesti perusasetukset kuntoon konee
 
 # Ensin käsin, sitten automatisoiden
 
-Testasin ensin Apachen, micron, curlin ja tulimuurien asennusta käsin. Näiden kanssa on kurssin aikana tehty jo ennenkin töitä, joten komentojen ajaminen oli tuttua. Tässä vielä malliksi;
+Testasin ensin Apachen, micron, curlin ja tulimuurien asennusta käsin. Näiden kanssa on kurssin aikana tehty jo ennenkin töitä, joten komentojen ajaminen oli tuttua. Nämä testasin tyhjällä koneella ja kun nämä toimivat halutusti, uskalsin lähteä suorittamaan automatisointia. Tässä vielä malliksi;
 
 * sudo apt-get update
 * sudo salt '*' state.single pkg.installed apache2
@@ -20,6 +20,18 @@ Testasin ensin Apachen, micron, curlin ja tulimuurien asennusta käsin. Näiden 
 * sudo apt-get install tree (tätä en lopulta laittanut mukaan lopulliseen moduuliin orjien käyttöön, mutta halusin herra-koneella nähdä mitä oli minkä alla)
 * sudo apt-get install micro
 * sudo apt-get install curl
+
+Moduulissa meinasi tulla haasteita vastaan, kun palomuuri/tulimuuri ei ollut kunnossa ja portteja ei oltu avattu käyttöön. Näillä komennoilla vielä nämäkin tuli testattua ja laitettua mukaan automatisointiin;
+
+* sudo apt-get install uwf -y (palomuuri käyttöön)
+* sudo ufw enable (palomuuri päälle)
+* sudo ufw allow 80/tcp (http-liikenne)
+* sudo ufw allow 22/tcp (ssh-yhteys)
+* sudo ufw allow 4506/tcp (salt-yhteys)
+
+Sitten mennään!
+
+***
 
 Tree-komennon näkymä lopullisessa vaiheessa. Näistä moduuli-kansio oli alkukokeilujani, joita en tähän lopulliseen moduuliin tuonut mukaan. 
 
