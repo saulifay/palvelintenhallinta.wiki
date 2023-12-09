@@ -62,6 +62,14 @@ Testataan orjakoneella lopuksi `bash testaus.sh` ja hyvin pelittää.
 
 ![kuva7](https://github.com/saulifay/palvelintenhallinta/assets/142906219/54fb43f1-bb2d-4039-a4e8-c4e3e5fbb29e)
 
+# Lisäys vielä loppuun
+
+Loin vielä lopuksi top.sls -tiedoston, jolla saisin kaikki komennot ajettua kerralla maaliin. Tämäkin näytti toimivan tuloksista päätellen, jippii!
+
+![kuva8](https://github.com/saulifay/palvelintenhallinta/assets/142906219/43ae971d-ea0f-4a8c-9416-0d41bba31f62)
+
+![kuva9](https://github.com/saulifay/palvelintenhallinta/assets/142906219/544f76f3-5d7d-4921-9db3-67b464e8f3bb)
+
 ***
 
 # Moduuli Githubiin
