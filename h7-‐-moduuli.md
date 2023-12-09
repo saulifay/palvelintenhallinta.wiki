@@ -59,7 +59,7 @@ Aloitus.sh -skriptin sisältö. Echolla ohjeet käyttäjälle, eli "missä menn�
 
 # Moduuli Githubiin
 
-Latasin ensin gitin komennolla `sudo apt-get install git` & `sudo apt-get install openssh-server`. Aiempia tehtäviä hyödyntäen loin uuden SSH-avaimen ja tein uuden repositoryn Githubiin nimellä moduuli. Kloonasin komennolla `git clone git@github.com:saulifay/moduuli.git` repositoryn koneelleni ja tätä kautta sitten /srv/salt-kansion sisällön talteen Githubiin komennolla `cp -r /srv/salt /home/vagrant/moduuli`. 
+Seurasin [omia ohjeitani](https://github.com/saulifay/palvelintenhallinta/wiki/h3#online) aiempien tehtävien osalta tässä kohtaa, mutta pikaisella silmäyksellä näin: Latasin ensin gitin komennolla `sudo apt-get install git` & `sudo apt-get install openssh-server`. Aiempia tehtäviä hyödyntäen loin uuden SSH-avaimen ja tein uuden repositoryn Githubiin nimellä moduuli. Kloonasin komennolla `git clone git@github.com:saulifay/moduuli.git` repositoryn koneelleni ja tätä kautta sitten /srv/salt-kansion sisällön talteen Githubiin komennolla `cp -r /srv/salt /home/vagrant/moduuli`. 
 
 Kuvasta poiketen poistin vielä turhan moduuli-kansion, sitä kun ei tässä tarvita.
 
