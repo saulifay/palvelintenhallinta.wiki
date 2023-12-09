@@ -4,10 +4,10 @@ Halusin luoda moduulin, joka tekisi automaattisesti perusasetukset kuntoon konee
 
 # Moduulin ajo eli pikaohjeet
 
-* Asennetaan orjakoneelle ensin `sudo apt-get install git` & `sudo apt-get install openssh-server`. Kloonaa komennolla `git clone git@github.com:saulifay/moduuli.git` repository koneelle.
-* Sen jälkeen orja-koneella ajetaan: `bash aloitus.sh`, joka asentaa orjakoneen käyttöön palomuurin, curlin ja micron sekä tietysti oleellisimmat päivitykset.
-* Seuraavaksi ajetaan herrakoneella `sudo salt ’*’ state.apply apache` & `sudo salt ’*’ state.apply python`
-* Toimiiko? Ajetaan `bash testaus.sh` orjakoneella, joka testaa Apachen toiminnan, kotisivut, palomuurin tilanteen sekä kertoo käyttäjälle, että Pythonia voi testata komennolla ”python3” (tälle en valitettavasti keksinyt tapaa, millä voisin testata suoraan toimintakykyä).
+* Asennetaan ensin `sudo apt-get install git` & `sudo apt-get install openssh-server`. Kloonaa komennolla `git clone git@github.com:saulifay/moduuli.git` repository koneelle.
+* Sen jälkeen ajetaan: `bash aloitus.sh`, joka asentaa koneen käyttöön palomuurin, curlin ja micron sekä tietysti oleellisimmat päivitykset.
+* Seuraavaksi ajetaan koneella `sudo salt ’*’ state.apply apache` & `sudo salt ’*’ state.apply python`
+* Toimiiko? Ajetaan `bash testaus.sh` koneella, joka testaa Apachen toiminnan, kotisivut, palomuurin tilanteen sekä kertoo käyttäjälle, että Pythonia voi testata komennolla ”python3” (tälle en valitettavasti keksinyt tapaa, millä voisin testata suoraan toimintakykyä).
 
 ***
 
