@@ -1,18 +1,18 @@
 # Moduulin toteutus
 
-Halusin luoda moduulin, joka tekisi automaattisesti perusasetukset kuntoon koneelle sekä asentaisi oleellisimmat toiminnot eli Apachen ja Pythonin käyttöön. Moduuli toimii herra-orja-arkkitehtuurilla Vagrantilla. Tutustuin useisiin erilaisiin moduuleihin, ja omaa käyttöäni ajatellen tällainen ”perusmoduuli” tuntui sopivalta omiin käyttötarkoituksiin jatkossa. Tässä moduulissa käytössäni on 3 Linuxin debian-konetta, yksi näistä herra ja kaksi herralle alisteista orjaa.
+Halusin luoda moduulin, joka tekisi automaattisesti perusasetukset kuntoon koneelle sekä asentaisi oleellisimmat toiminnot eli Apachen ja Pythonin käyttöön. Moduuli toimii herra-orja-arkkitehtuurilla Vagrantilla. Tutustuin useisiin erilaisiin moduuleihin, ja omaa käyttöäni ajatellen tällainen ”perusmoduuli” tuntui sopivalta omiin käyttötarkoituksiin jatkossa. Tässä moduulissa käytössäni on 3 Linuxin debian-konetta, yksi näistä herra ja kaksi orjaa.
 
 # Moduulin ajo eli pikaohjeet
 
 * Halutulla orja-koneella ajetaan ensin: `bash aloitus.sh`, joka asentaa orjakoneen käyttöön tulimuurin, curlin ja micron sekä tietysti oleellisimmat päivitykset.
 * Seuraavaksi ajetaan apache ja python käyttöön herrakoneelta orjakoneelle; `sudo salt ’*’ state.apply apache` & `sudo salt ’*’ state.apply python`
-* Toimiiko? Ajetaan `bash testaus.sh` orjakoneella, joka testaa Apachen toiminnan, kotisivut, tulimuurin tilanteen sekä kertoo käyttäjälle, että Pythonia voi testata komennolla ”python3” (tälle en valitettavasti keksinyt tapaa, millä voisin testata suoraan toimintakykyä).
+* Toimiiko? Ajetaan `bash testaus.sh` orjakoneella, joka testaa Apachen toiminnan, kotisivut, palomuurin tilanteen sekä kertoo käyttäjälle, että Pythonia voi testata komennolla ”python3” (tälle en valitettavasti keksinyt tapaa, millä voisin testata suoraan toimintakykyä).
 
 ***
 
 # Ensin käsin, sitten automatisoiden
 
-Testasin ensin Apachen, micron, curlin ja tulimuurien asennusta käsin. Näiden kanssa on kurssin aikana tehty jo ennenkin töitä, joten komentojen ajaminen oli tuttua. Nämä testasin tyhjällä koneella ja kun nämä toimivat halutusti, uskalsin lähteä suorittamaan automatisointia. Tässä vielä malliksi;
+Testasin ensin Apachen, micron, curlin ja palomuurien asennusta käsin. Näiden kanssa on kurssin aikana tehty jo ennenkin töitä, joten komentojen ajaminen oli tuttua. Nämä testasin tyhjällä koneella ja kun nämä toimivat halutusti, uskalsin lähteä suorittamaan automatisointia. Tässä vielä malliksi;
 
 * sudo apt-get update
 * sudo salt '*' state.single pkg.installed apache2
@@ -23,7 +23,7 @@ Testasin ensin Apachen, micron, curlin ja tulimuurien asennusta käsin. Näiden 
 
 Moduulissa meinasi tulla haasteita vastaan, kun palomuuri/tulimuuri ei ollut kunnossa ja portteja ei oltu avattu käyttöön. Näillä komennoilla vielä nämäkin tuli testattua ja laitettua mukaan automatisointiin;
 
-* sudo apt-get install uwf -y (palomuuri käyttöön)
+* sudo apt-get install ufw -y (palomuuri käyttöön)
 * sudo ufw enable (palomuuri päälle)
 * sudo ufw allow 80/tcp (http-liikenne)
 * sudo ufw allow 22/tcp (ssh-yhteys)
