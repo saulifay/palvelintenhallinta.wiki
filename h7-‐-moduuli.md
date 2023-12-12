@@ -2,6 +2,8 @@
 
 Halusin luoda moduulin, joka tekisi automaattisesti perusasetukset kuntoon koneelle sekä asentaisi oleellisimmat toiminnot eli Apachen ja Pythonin käyttöön. Moduuli toimii herra-orja-arkkitehtuurilla Vagrantilla. Tutustuin useisiin erilaisiin moduuleihin, ja omaa käyttöäni ajatellen tällainen ”perusmoduuli” tuntui sopivalta omiin käyttötarkoituksiin jatkossa. Tässä moduulissa käytössäni on 3 Linuxin debian-konetta, yksi näistä herra ja kaksi orjaa.
 
+Huom! Raportin kuvat eivät aina toimi oikein, eli jos näkyvät pelkällä tekstillä, päivitäthän sivun.
+
 # Moduulin ajo eli pikaohjeet
 
 * Asennetaan ensin herrakoneelle `sudo apt-get install git` & `sudo apt-get install openssh-server`. Kloonaa komennolla `git clone git@github.com:saulifay/moduuli.git` repository koneelle.
